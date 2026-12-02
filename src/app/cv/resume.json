@@ -4,13 +4,13 @@
   },
   "basics": {
     "name": "John Walley",
-    "label": "Senior Software Engineer",
+    "label": "Senior Software Engineer | React, TypeScript & Data Visualisation",
     "email": "john@walley.org.uk",
-    "summary": "Senior software engineer with deep experience building data-intensive and performance-critical web applications, specialising in data visualisation and complex UI systems. Strong background in TypeScript, React, and modern frontend architecture, with a track record of designing maintainable systems, improving developer experience, and tackling hard technical problems. Comfortable operating as a senior individual contributor, influencing technical direction, mentoring engineers, and collaborating closely with product and design to deliver high-quality outcomes.",
+    "summary": "Senior software engineer with 20+ years of experience developing software for engineering, scientific and financial users. Specialises in analytical, data-intensive web applications, including real-time visualisations of large datasets. Strong React, TypeScript and JavaScript expertise, spanning frontend architecture, reusable component APIs, real-time data flows and browser performance. Works directly with technical users to understand complex workflows and deliver effective software, with extensive experience as the sole engineer on client projects. Experienced in setting technical direction, mentoring developers and delivering software from initial design through to production. Strong mathematical background, with degrees from Cambridge and Oxford.",
     "url": "https://www.walley.org.uk",
     "location": {
       "city": "Cambridge",
-      "countryCode": "UK"
+      "countryCode": "GB"
     },
     "profiles": [
       {
@@ -19,8 +19,8 @@
         "network": "linkedin"
       },
       {
-        "url": "https://github.com/johnwalley",
         "username": "johnwalley",
+        "url": "https://github.com/johnwalley",
         "network": "github"
       }
     ]
@@ -28,80 +28,85 @@
   "work": [
     {
       "name": "Cambridge Intelligence",
-      "position": "Senior Software Engineer",
-      "url": "https://cambridge-intelligence.com/",
+      "position": "Software Developer",
       "startDate": "2025-06",
-      "summary": "Senior engineer working on high-performance data visualisation tools used by analysts to explore complex graph, temporal and geospatial data. Contributing across product architecture, developer experience, and performance-critical UI components.",
-      "highlights": []
+      "summary": "Worked across browser-based graph, timeline and geospatial visualisation SDKs, React applications, developer experience and customer-facing technical platforms.",
+      "highlights": [
+        "Designed frontend architectures and developer-facing APIs for interactive visualisations of large, complex datasets.",
+        "Built and optimised browser interactions involving large, stateful data models and performance-sensitive Canvas and WebGL rendering. The SDKs support visualisations of 40,000+ items at interactive frame rates.",
+        "Led the design and development of a unified documentation, examples and showcase website for four SDK products, including a React example gallery. Consolidated separate sites and tooling into a single codebase and delivery pipeline, and defined ownership, review and release workflows that allowed product and website development to proceed in parallel.",
+        "Chaired the Website Team's Technical Strategy Group, setting priorities for AI-assisted engineering, testing architecture, accessibility and component standardisation. Led work on AI-assisted engineering and helped shape the team's automated testing approach.",
+        "Mentored a graduate developer through regular one-to-one meetings, pair programming, career guidance and goal setting."
+      ],
+      "url": "https://cambridge-intelligence.com/"
     },
     {
       "name": "Mulberry House Software",
-      "position": "Founder & Principal Engineer",
-      "url": "https://www.mulberryhousesoftware.com",
+      "position": "Independent Consultant & Principal Engineer",
       "startDate": "2016-05",
       "endDate": "2025-06",
+      "summary": "Independent consultancy building React applications, interactive visualisation systems, analytical software and open-source developer tools. Sole engineer on client engagements.",
       "highlights": [
-        "Designed and delivered data-driven web applications and visualisation tools across multiple industries.",
-        "Built a production floor-planning application in collaboration with [Reno](https://www.renovatewithreno.co.uk/), a UK home-renovation startup.",
-        "Designed visualisation tools for the pensions industry in partnership with [Financial Canvas](https://www.financialcanvas.co.uk/).",
-        "Created and maintained open-source data-visualisation libraries ([Allotment](https://allotment.mulberryhousesoftware.com/) and [Pennant](https://github.com/vegaprotocol/pennant)) with 240k+ weekly downloads, used by the Vega decentralised derivatives trading network.",
-        "Founded and grew a consultancy, leading technical delivery while remaining hands-on with architecture and implementation."
-      ]
+        "Created and maintained [Allotment](https://allotment.mulberryhousesoftware.com/), an open-source React split-pane layout component with over 10 million npm downloads.",
+        "Designed and delivered data visualisation software for pensions technology company [Financial Canvas](https://www.financialcanvas.co.uk/), enabling pension scheme managers to explore data and inform investment decisions.",
+        "Created [Pennant](https://github.com/vegaprotocol/pennant), an open-source Canvas-based financial charting library that was used in production by the Vega decentralised trading network, supporting candlesticks, depth charts, panning, zooming and crosshair interactions.",
+        "Designed Pennant's client-side real-time data flow using WebSockets, integrating streaming market data from backend APIs with responsive, high-performance visualisations.",
+        "Developed an interactive floor-planning application for home-renovation startup [Reno](https://www.renovatewithreno.co.uk/).",
+        "Owned projects from requirements and initial product design through architecture, implementation, deployment and support, working directly with clients to understand workflows and make technical and product decisions."
+      ],
+      "url": "https://www.mulberryhousesoftware.com"
     },
     {
       "name": "Redgate",
-      "position": "Trainee Product Manager",
-      "url": "https://www.red-gate.com/",
-      "endDate": "2016-05",
-      "startDate": "2015-07",
-      "highlights": [
-        "Improved visibility and adoption of a newly acquired database deployment tool.",
-        "Introduced in-product analytics to support data-driven product decisions.",
-        "Worked closely with UX and engineering to prioritise features and improve user experience."
-      ]
-    },
-    {
-      "name": "Redgate",
-      "position": "Software Developer",
-      "url": "https://www.red-gate.com/",
-      "endDate": "2015-07",
+      "position": "Software Developer, then Trainee Product Manager",
       "startDate": "2014-06",
-      "summary": "Developed solutions to streamline SQL Server database deployment for users of popular release management tools."
+      "endDate": "2016-05",
+      "summary": "Developed C#/.NET tooling for SQL Server database deployment before moving into product management for an acquired database deployment product.",
+      "highlights": [
+        "Built developer-facing features to improve the reliability and usability of SQL Server database deployment within CI/CD pipelines.",
+        "Used customer research and in-product analytics to understand user workflows and prioritise product and UX improvements that increased adoption."
+      ],
+      "url": "https://www.red-gate.com/"
     },
     {
-      "name": "Sungard",
+      "name": "SunGard",
       "position": "Software Developer",
-      "url": "https://www.fisglobal.com/",
-      "endDate": "2014-05",
       "startDate": "2012-03",
+      "endDate": "2014-05",
+      "summary": "Developed C#/.NET infrastructure for high-performance financial risk analytics.",
       "highlights": [
-        "Contributed to a scalable framework powering a high-performance risk analytics service.",
-        "Developed a tracing just-in-time compiler enabling C# financial models to run efficiently on GPUs."
-      ]
+        "Developed a tracing JIT compiler that enabled existing C# financial models to execute on GPUs without requiring the models to be rewritten.",
+        "Contributed to the scalable execution framework underpinning computationally intensive financial risk calculations."
+      ],
+      "url": "https://www.fisglobal.com/"
     },
     {
       "name": "Earlier Career",
-      "endDate": "2012",
       "startDate": "2004",
-      "summary": "Held technical roles spanning high-performance computing, applied research, and customer-facing engineering, including:",
+      "endDate": "2012",
+      "summary": "Engineering and research roles in high-performance computing, scientific computing and financial systems.",
       "highlights": [
-        "High Performance Computing Developer at [Fidelity](https://www.fidelity.co.uk/)",
-        "Application Engineer at [MathWorks](https://www.mathworks.com/) (UK technical contact for parallel computing tools)",
-        "Research Scientist at [QinetiQ](https://www.qinetiq.com/), working on multi-sensor fusion, object tracking, and stealth technology"
+        "High Performance Computing Developer at [Fidelity](https://www.fidelity.co.uk/), building computationally intensive systems for financial services.",
+        "Application Engineer at [MathWorks](https://www.mathworks.com/), serving as the UK technical contact for parallel computing tools and helping developers solve complex computational problems.",
+        "Research Scientist at [QinetiQ](https://www.qinetiq.com/), developing tracking and estimation algorithms, including Kalman filtering and multi-target tracking for multi-sensor fusion and defence systems."
       ]
     }
   ],
   "education": [
     {
-      "endDate": "2003",
       "startDate": "2002",
+      "endDate": "2003",
       "area": "Mathematical Modelling and Scientific Computing",
       "studyType": "MSc",
-      "institution": "University of Oxford"
+      "institution": "University of Oxford",
+      "highlights": [
+        "Studied mathematical modelling, numerical linear algebra, numerical optimisation and distributed computing for computational finance.",
+        "Dissertation: numerical solution of magnetic fluid flow."
+      ]
     },
     {
-      "endDate": "2002",
       "startDate": "1999",
+      "endDate": "2002",
       "area": "Mathematics",
       "studyType": "BA",
       "institution": "University of Cambridge"
@@ -109,60 +114,71 @@
   ],
   "skills": [
     {
+      "name": "Languages & frameworks",
       "keywords": [
         "TypeScript",
         "JavaScript",
         "CSS",
-        "C#",
+        "C#/.NET",
         "MATLAB"
-      ],
-      "name": "Languages"
+      ]
     },
     {
+      "name": "Frontend & visualisation",
       "keywords": [
         "React",
+        "responsive design",
         "HTML Canvas",
+        "SVG",
+        "WebGL",
         "Web Workers",
         "D3",
+        "WebSockets",
+        "real-time data",
         "high-performance rendering",
         "large-scale data visualisation"
-      ],
-      "name": "Frontend & visualisation"
+      ]
     },
     {
+      "name": "Algorithms & numerics",
+      "keywords": [
+        "Numerical methods",
+        "graph & layout algorithms",
+        "time-series processing"
+      ]
+    },
+    {
+      "name": "Architecture & library design",
+      "keywords": [
+        "Public API design",
+        "reusable abstractions",
+        "library architecture",
+        "state management",
+        "backend & API integration"
+      ]
+    },
+    {
+      "name": "Platform & tooling",
       "keywords": [
         "Node.js",
-        "Next.js",
-        "Astro",
         "Vite",
-        "Webpack",
-        "pnpm",
-        "git",
-        "monorepos"
-      ],
-      "name": "Platform & tooling"
+        "monorepos",
+        "automated testing",
+        "REST APIs",
+        "SQL Server",
+        "Git"
+      ]
     },
     {
+      "name": "Technical leadership",
       "keywords": [
-        "Data visualisation",
-        "API design",
-        "data analysis"
-      ],
-      "name": "Specialised expertise"
-    },
-    {
-      "keywords": [
-        "Technical leadership",
-        "decision-making",
+        "Technical strategy",
         "mentoring",
-        "cross-functional work",
-        "product focus",
         "architecture reviews",
         "engineering standards",
         "technical communication",
-        "public speaking"
-      ],
-      "name": "Soft skills"
+        "cross-functional collaboration"
+      ]
     }
   ]
 }
