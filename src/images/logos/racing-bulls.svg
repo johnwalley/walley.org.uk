@@ -1,1 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><!-- Placeholder: replace with the official Racing Bulls logo --><rect width="64" height="64" rx="12" fill="#1e3a8a"/><text x="32" y="41" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#fff">RB</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>RB monogram</title>
+  <circle cx="32" cy="32" r="32" fill="#14213d"/>
+  <g transform="translate(32 32) skewX(-12) translate(-32 -32)" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M13 45V19h9.5a6.5 6.5 0 0 1 0 13H13M21 32l8 13"/>
+    <path d="M35 45V19h8.5a6 6 0 0 1 0 12.5H35M35 31.5h10a6.75 6.75 0 0 1 0 13.5H35"/>
+  </g>
+  <path d="M14 51.5h36" stroke="#e63946" stroke-width="3" stroke-linecap="round"/>
+</svg>
