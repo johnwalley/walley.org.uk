@@ -27,9 +27,17 @@
   },
   "work": [
     {
+      "name": "Racing Bulls F1 Team",
+      "position": "Senior Software Developer",
+      "startDate": "2026-12",
+      "summary": "Senior front-end specialist in the Aerodynamics Software Group, building React and TypeScript tools for aerodynamicists and shaping the group's front-end architecture."
+    },
+    {
       "name": "Cambridge Intelligence",
       "position": "Software Developer",
+      "url": "https://cambridge-intelligence.com/",
       "startDate": "2025-06",
+      "endDate": "2026-12",
       "summary": "Worked across browser-based graph, timeline and geospatial visualisation SDKs, React applications, developer experience and customer-facing technical platforms.",
       "highlights": [
         "Designed frontend architectures and developer-facing APIs for interactive visualisations of large, complex datasets.",
@@ -37,8 +45,7 @@
         "Led the design and development of a unified documentation, examples and showcase website for four SDK products, including a React example gallery. Consolidated separate sites and tooling into a single codebase and delivery pipeline, and defined ownership, review and release workflows that allowed product and website development to proceed in parallel.",
         "Chaired the Website Team's Technical Strategy Group, setting priorities for AI-assisted engineering, testing architecture, accessibility and component standardisation. Led work on AI-assisted engineering and helped shape the team's automated testing approach.",
         "Mentored a graduate developer through regular one-to-one meetings, pair programming, career guidance and goal setting."
-      ],
-      "url": "https://cambridge-intelligence.com/"
+      ]
     },
     {
       "name": "Mulberry House Software",
