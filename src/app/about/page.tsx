@@ -92,14 +92,18 @@ export default function About() {
           </h1>
           <div className="prose dark:prose-invert mt-6 space-y-7 text-base text-zinc-600 dark:text-zinc-400">
             <p>
-              I&apos;m a software developer at Cambridge Intelligence,
-              where I work on visualisation tools that analysts use to explore
-              complex graph, temporal and geospatial data. Most of my time goes
-              on performance-critical interfaces, API design, and the kind of
-              frontend architecture that has to stay maintainable for years.
+              I&apos;m a senior software developer in the Aerodynamics Software
+              Group at the Racing Bulls F1 Team, where I build React and
+              TypeScript tools for aerodynamicists and help shape the
+              group&apos;s front-end architecture.
             </p>
             <p>
-              Before that I spent nine years running Mulberry House Software, my
+              Before that I was at Cambridge Intelligence, working on
+              visualisation tools that analysts use to explore complex graph,
+              temporal and geospatial data, with a focus on performance-critical
+              interfaces, API design, and frontend architecture that has to stay
+              maintainable for years. Earlier still, I spent nine years running
+              Mulberry House Software, my
               own consultancy, building data-driven applications for clients in
               pensions, property and finance. Along the way I created{' '}
               <Link

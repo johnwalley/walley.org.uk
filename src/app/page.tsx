@@ -15,6 +15,7 @@ import image5 from '@/images/photos/image-5.jpg'
 import logoRedgate from '@/images/logos/redgate.svg'
 import logoMulberryHouseSoftware from '@/images/logos/mulberry-house-software.svg'
 import logoCambridgeIntelligence from '@/images/logos/cambridge-intelligence.png'
+import logoRacingBulls from '@/images/logos/racing-bulls.svg'
 import logoAllotment from '@/images/logos/allotment.svg'
 import logoPennant from '@/images/logos/pennant.svg'
 import logoCambridgeBumps from '@/images/logos/cambridgebumps.svg'
@@ -248,14 +249,21 @@ function Role({ role }: { role: Role }) {
 function Resume() {
   let resume: Role[] = [
     {
-      company: 'Cambridge Intelligence',
-      title: 'Software Developer',
-      logo: logoCambridgeIntelligence,
-      start: '2025',
+      company: 'Racing Bulls F1 Team',
+      title: 'Senior Software Developer',
+      logo: logoRacingBulls,
+      start: '2026',
       end: {
         label: 'Present',
         dateTime: new Date().getFullYear().toString(),
       },
+    },
+    {
+      company: 'Cambridge Intelligence',
+      title: 'Software Developer',
+      logo: logoCambridgeIntelligence,
+      start: '2025',
+      end: '2026',
     },
     {
       company: 'Mulberry House Software',
@@ -356,8 +364,9 @@ export default async function Home() {
             specialist, and amateur coxswain.
           </h1>
           <p className="prose dark:prose-invert mt-6 text-base">
-            I&apos;m a senior software engineer based in Cambridge. I build data
-            visualisations, developer tools and complex frontend systems.
+            I&apos;m a senior software developer at the Racing Bulls F1 Team,
+            based in Cambridge. I build data visualisations, developer tools
+            and complex frontend systems.
           </p>
           <div className="mt-6 flex gap-6">
             <SocialLink

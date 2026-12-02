@@ -10,7 +10,7 @@ export const personJsonLd = {
   givenName: 'John',
   familyName: 'Walley',
   image: new URL(portraitImage.src, siteUrl).href,
-  jobTitle: 'Software Developer',
+  jobTitle: 'Senior Software Developer',
   url: siteUrl,
   address: {
     '@type': 'PostalAddress',
@@ -19,8 +19,7 @@ export const personJsonLd = {
   },
   worksFor: {
     '@type': 'Organization',
-    name: 'Cambridge Intelligence',
-    url: 'https://cambridge-intelligence.com/',
+    name: 'Racing Bulls F1 Team',
   },
   alumniOf: [
     {
