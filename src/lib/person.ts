@@ -10,7 +10,7 @@ export const personJsonLd = {
   givenName: 'John',
   familyName: 'Walley',
   image: new URL(portraitImage.src, siteUrl).href,
-  jobTitle: 'Senior Software Engineer',
+  jobTitle: 'Software Developer',
   url: siteUrl,
   address: {
     '@type': 'PostalAddress',

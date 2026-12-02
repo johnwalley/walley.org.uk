@@ -36,7 +36,7 @@ const selectedProjects = [
   {
     name: 'Allotment',
     description:
-      'A VS Code-inspired React component for building resizable split views. 240k+ weekly npm downloads and 1.2k+ GitHub stars.',
+      'A VS Code-inspired React component for building resizable split views. 10M+ npm downloads and 1.2k+ GitHub stars.',
     link: {
       href: 'https://allotment.mulberryhousesoftware.com/',
       label: 'Allotment',
@@ -249,7 +249,7 @@ function Resume() {
   let resume: Role[] = [
     {
       company: 'Cambridge Intelligence',
-      title: 'Senior Software Engineer',
+      title: 'Software Developer',
       logo: logoCambridgeIntelligence,
       start: '2025',
       end: {
@@ -259,14 +259,14 @@ function Resume() {
     },
     {
       company: 'Mulberry House Software',
-      title: 'Founder & Principal Engineer',
+      title: 'Independent Consultant & Principal Engineer',
       logo: logoMulberryHouseSoftware,
       start: '2016',
       end: '2025',
     },
     {
       company: 'Redgate',
-      title: 'Product Manager',
+      title: 'Software Developer, then Trainee Product Manager',
       logo: logoRedgate,
       start: '2014',
       end: '2016',

@@ -13,7 +13,7 @@ const featuredProject = {
   name: 'Allotment',
   eyebrow: 'Open-source developer tool',
   description:
-    'A VS Code-inspired React component for building resizable split views. Built on the same codebase as VS Code with support for dynamic panes. Created and maintained by me, with 240k+ weekly npm downloads and 1.2k+ GitHub stars.',
+    'A VS Code-inspired React component for building resizable split views. Built on the same codebase as VS Code with support for dynamic panes. Created and maintained by me, with 10M+ npm downloads and 1.2k+ GitHub stars.',
   logo: logoAllotment,
   links: [
     { href: 'https://github.com/johnwalley/allotment', label: 'GitHub' },

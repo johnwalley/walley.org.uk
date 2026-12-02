@@ -92,7 +92,7 @@ export default function About() {
           </h1>
           <div className="prose dark:prose-invert mt-6 space-y-7 text-base text-zinc-600 dark:text-zinc-400">
             <p>
-              I&apos;m a senior software engineer at Cambridge Intelligence,
+              I&apos;m a software developer at Cambridge Intelligence,
               where I work on visualisation tools that analysts use to explore
               complex graph, temporal and geospatial data. Most of my time goes
               on performance-critical interfaces, API design, and the kind of
@@ -109,7 +109,7 @@ export default function About() {
                 Allotment
               </Link>
               , an open-source React component for resizable split views, which
-              is now downloaded around a quarter of a million times a week.
+              has now passed 10 million npm downloads.
             </p>
             <p>
               The thread running through all of it is making complicated
