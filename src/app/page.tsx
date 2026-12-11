@@ -204,6 +204,7 @@ interface Role {
   title: string
   logo: ImageProps['src']
   logoOnWhite?: boolean
+  logoFullBleed?: boolean
   start: string | { label: string; dateTime: string }
   end: string | { label: string; dateTime: string }
 }
@@ -223,6 +224,7 @@ function Role({ role }: { role: Role }) {
         className={clsx(
           'relative mt-1 flex h-10 w-10 flex-none items-center justify-center rounded-full shadow-md ring-1 shadow-zinc-800/5 ring-zinc-900/5 dark:border dark:border-zinc-700/50 dark:ring-0',
           role.logoOnWhite ? 'bg-white' : 'dark:bg-zinc-800',
+          role.logoFullBleed && 'overflow-hidden',
         )}
       >
         <Image
@@ -230,7 +232,11 @@ function Role({ role }: { role: Role }) {
           alt=""
           width={28}
           height={28}
-          className="h-7 w-7 object-contain"
+          className={
+            role.logoFullBleed
+              ? 'h-full w-full scale-110 object-cover'
+              : 'h-7 w-7 object-contain'
+          }
         />
       </div>
       <dl className="flex min-w-0 flex-auto flex-wrap items-baseline gap-x-2">
@@ -301,6 +307,7 @@ function Resume() {
       company: 'Fidelity',
       title: 'High Performance Computing Developer',
       logo: logoFidelity,
+      logoFullBleed: true,
       start: '2011',
       end: '2012',
     },
@@ -315,6 +322,7 @@ function Resume() {
       company: 'QinetiQ',
       title: 'Research Scientist',
       logo: logoQinetiq,
+      logoFullBleed: true,
       start: '2004',
       end: '2008',
     },
