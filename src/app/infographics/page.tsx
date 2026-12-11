@@ -104,7 +104,7 @@ export default function Infographics() {
           <Infographic
             href="/posters/How long is a rowing boat.pdf"
             title="How long is a rowing boat?"
-            description="Modern rowing boats are made from composite materials such as carbon fibre and kevlar. They are extremely narrow and long to maximise speed."
+            description="Modern rowing boats are made from composite materials such as carbon fibre and Kevlar. They are extremely narrow and long to maximise speed."
             cta="View poster"
             imgSrc={how_long}
           />
