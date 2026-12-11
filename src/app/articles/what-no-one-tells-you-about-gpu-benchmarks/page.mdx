@@ -23,12 +23,12 @@ Part and parcel of caring about performance is benchmarking. Benchmarking is an 
 
 <Image src={speedUp} alt="Table of GPU speed-ups claimed by research groups, ranging from 300x at Massachusetts General Hospital down to 100x at Boise State, Florida Atlantic University and Cambridge University." />
 
-We will use a very simple example to highlight two effects you should be on the look out for.
-Multiplying a matrix by a vector is suitably simple for our purposes. In the real-world you should use a suitable library implementation. I have had considerable success with the [Intel Math Kernal Library](https://www.intel.com/content/www/us/en/developer/tools/oneapi/onemkl.html) and [Intel Integrated Performance Primitives](https://www.intel.com/content/www/us/en/developer/tools/oneapi/ipp.html). After all, this is not my day job and there are some very smart people out there who's job it is.
+We will use a very simple example to highlight two effects you should be on the lookout for.
+Multiplying a matrix by a vector is suitably simple for our purposes. In the real-world you should use a suitable library implementation. I have had considerable success with the [Intel Math Kernel Library](https://www.intel.com/content/www/us/en/developer/tools/oneapi/onemkl.html) and [Intel Integrated Performance Primitives](https://www.intel.com/content/www/us/en/developer/tools/oneapi/ipp.html). After all, this is not my day job and there are some very smart people out there whose job it is.
 
 ## Example 1 - CPU
 
-A straight-forward implementation will use two nested loops - effectively iterating over every element of the matrix. In C# this would look as follows.
+A straightforward implementation will use two nested loops - effectively iterating over every element of the matrix. In C# this would look as follows.
 
 ```csharp
 for (int j = 0; j < dim; j++)
@@ -42,7 +42,7 @@ for (int j = 0; j < dim; j++)
 
 All timings which follow are for a square matrix of dimension 8092x8092. Which makes for a 256MB two-dimensional array.
 
-Running a single iteration on my desktop machine turns in a time of 1,100ms. This is out first data point.
+Running a single iteration on my desktop machine turns in a time of 1,100ms. This is our first data point.
 
 | Example | Running time (ms) |
 | ------- | ----------------: |
@@ -72,11 +72,11 @@ The calculation now takes approximately 5ms. That's a good 200x speed up right t
 | CPU 1   |             1,100 |
 | GPU 1   |                 5 |
 
-## Example 4 - CPU revisited
+## Example 3 - CPU revisited
 
 We could stop there but we won't because I'm sure a number of alarms are going off in your head right now. A common objection at this point is that the CPU code is purely scalar so would benefit from being run in parallel across multiple CPU cores.
 
-This is true but there is something else deeply wrong with the CPU implementation. It is particularly cache-unfriendly. The inner loop is iterating down each column of the matrix. This is unfortunate because in .NET two-dimensional arrays are stored in memory in row-major form. If instead we swap the the two loops we now iterate along the rows where elements are stored sequentially in memory. This means the next N elements will be pulled down in the same cache line saving us expensive cache misses.
+This is true but there is something else deeply wrong with the CPU implementation. It is particularly cache-unfriendly. The inner loop is iterating down each column of the matrix. This is unfortunate because in .NET two-dimensional arrays are stored in memory in row-major form. If instead we swap the two loops we now iterate along the rows where elements are stored sequentially in memory. This means the next N elements will be pulled down in the same cache line saving us expensive cache misses.
 
 ```csharp
 for (int i = 0; i < dim; i++)

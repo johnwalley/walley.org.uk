@@ -21,7 +21,7 @@ With an algorithm in mind we can turn to visualizing it. I've been learning [d3]
 
 <Viz />
 
-So what's going on? We maintain two pointers, i and j. The first points to the start of the substring, and the other to the end of the substring (technically one past the end). These are initialized to 0 and 1. The algorithm works by increasing j if possible. We can extend the substring if adding the next character does not take us over our limit of uniqie characters. Only if we cannot extend the substring, we make the substring shorter by increasing i by one. The algorithm is greedy in the sense it return the first longest substring present. The algorithm terminates when j reaches the end of the string.
+So what's going on? We maintain two pointers, i and j. The first points to the start of the substring, and the other to the end of the substring (technically one past the end). These are initialized to 0 and 1. The algorithm works by increasing j if possible. We can extend the substring if adding the next character does not take us over our limit of unique characters. Only if we cannot extend the substring, we make the substring shorter by increasing i by one. The algorithm is greedy in the sense it returns the first longest substring present. The algorithm terminates when j reaches the end of the string.
 
 For me the most interesting part is how to efficiently determine if it is possible to add the next character to the substring. I opted for maintaining a histogram of character frequency. For ease of implementation I simply use a Javascript array. It might be interesting to explore better approaches.
 

@@ -25,7 +25,7 @@ export default ({ children }) => (
 )
 
 [Reno](https://www.renovatewithreno.co.uk) is a home renovation application I am helping to develop. An important part is a floorplanner which lets you design different room layouts.
-This includes your standard overhead view as well as recently added side elevations views.
+This includes your standard overhead view as well as recently added side elevation views.
 
 <Image src={reno} alt="Floorplanner" />
 
@@ -49,7 +49,7 @@ Ok, so we have these rectangles. And rectangles are made up of corners and edges
 
 Some corners get projected onto the edge (solid blue line) while others get projected past the ends of the edge (dashed blue line). Only considering corners in the first group we then calculate the distance of the corner to the edge (black dashed line). These corners and associated distances are then stored as candidate corners for snapping.
 
-We repeat this process for all edges of the black rectangle. And then for all other items which we can potentially snap to. At this point we have a, potentially long, list of candidate corners along with distances. We find the smallest distance in this list and, as long it is less than the 'snapping threshold', we proceed to snap our green rectangle to the corresponding edge. To be precise we translate the green rectangle such that the chosen corner is at the point where its projection meets the edge.
+We repeat this process for all edges of the black rectangle. And then for all other items which we can potentially snap to. At this point we have a, potentially long, list of candidate corners along with distances. We find the smallest distance in this list and, as long as it is less than the 'snapping threshold', we proceed to snap our green rectangle to the corresponding edge. To be precise we translate the green rectangle such that the chosen corner is at the point where its projection meets the edge.
 
 You might have noticed that if we swap around the green and black in the above description we also get another set of corner/edge pairs which could be used for snapping. This is the case. The only difference is that we still must move the item which is being dragged. So in this case we move the current rectangle so that the projected point on its edge meets the corner of the other rectangle.
 

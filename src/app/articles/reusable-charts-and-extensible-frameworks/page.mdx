@@ -67,7 +67,7 @@ What it does mean is that we should be able to include a selection of charts fro
 
 In practice, this was mostly true. Most of the speed-bumps I hit were to do with the semantics rather than the syntax of the interfaces. Concepts such as width, height and data were identical. However, whether the chart should animate when it is redrawn is a more nuanced concept. For example, when resizing a chart, you want it to be fluid and responsive so disabling animation is a must. Thankfully both sets of charts expose a method of disabling animation but we do so in different ways.
 
-It's this type of more involved questions which make for a successful implementation above and beyond simply exposing a correct API. Prototyping the integration with Britecharts has been illuminating because it shows up areas where I've made design decisions but not been explicit about them. In a similar vein. Having a colleague implement a few charts using the API I designed has also forced me to go back and document, and sometimes change, aspects which only existed in my own head.
+It's this type of more involved questions which make for a successful implementation above and beyond simply exposing a correct API. Prototyping the integration with Britecharts has been illuminating because it shows up areas where I've made design decisions but not been explicit about them. In a similar vein, having a colleague implement a few charts using the API I designed has also forced me to go back and document, and sometimes change, aspects which only existed in my own head.
 
 <Image src={briteChartsDashboard} alt="The dashboard rebuilt with Britecharts: a bar chart, a donut chart with a legend and a stacked area chart, each with tooltips." />
 
@@ -87,6 +87,6 @@ The work to integrate vx's React charts into our application was actually easier
 
 ## Final thoughts
 
-Designing software for reuse and extensibility is about trade-offs. The allure of [YAGNI](https://en.wikipedia.org/wiki/You_aren%27t_gonna_need_it) (You Aren't Going To Use It) is strong. This isn't a post about how to make the right decisions about how flexible to make your application. What it is is a demonstration of how actually reusing functionality and really attempting to extend your codebase is more illuminating than untested theoretical architectural musings.
+Designing software for reuse and extensibility is about trade-offs. The allure of [YAGNI](https://en.wikipedia.org/wiki/You_aren%27t_gonna_need_it) (You Aren't Gonna Need It) is strong. This isn't a post about how to make the right decisions about how flexible to make your application. What it is is a demonstration of how actually reusing functionality and really attempting to extend your codebase is more illuminating than untested theoretical architectural musings.
 
 Of course, what you really want are real users and developers reusing and extending your application, framework or code. That's the best way to learn of all.

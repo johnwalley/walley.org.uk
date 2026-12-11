@@ -30,13 +30,13 @@ import { line } from 'd3-shape'
 import { max, range } from 'd3-array'
 ```
 
-Rollup is a Javascript module bundler. Think Webpack or Browserify. My take is that it has fewer features but brings tree-shaking to the table. Rollup will eliminate unused library code and the theory is that this will always generate smaller modules than the equivalent Webpack or Browserify equivalent. Nice!
+Rollup is a Javascript module bundler. Think Webpack or Browserify. My take is that it has fewer features but brings tree-shaking to the table. Rollup will eliminate unused library code and the theory is that this will always generate smaller modules than the Webpack or Browserify equivalent. Nice!
 
 However, when I moved to importing specific objects from individual d3 modules I started seeing the following error message.
 
 `selection.transition is not a function`
 
-Some digging around turned up the root cause. Rollup's heuristics for detecting code to include do not in general pickup code which relies on side effects. The way the transition function in d3-transition works relies on such side-effecting code. The solution is simply to explicitly import the module itself, i.e.
+Some digging around turned up the root cause. Rollup's heuristics for detecting code to include do not in general pick up code which relies on side effects. The way the transition function in d3-transition works relies on such side-effecting code. The solution is simply to explicitly import the module itself, i.e.
 
 `import 'd3-transition';`
 
