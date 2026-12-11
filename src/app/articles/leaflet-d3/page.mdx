@@ -47,7 +47,8 @@ As usual there are trade-offs involved with this approach. The SVG is embedded a
 - You cannot manipulate the image with JavaScript
 - If you want to control the SVG content with CSS, you must include inline CSS styles in your SVG code. (External stylesheets invoked from the SVG file take no effect)
 - You cannot restyle the image with CSS pseudoclasses (like :focus)
-- But we want our map to be interactive. For example, clicking on a 'station' should do something. This is where we start adding complication to our solution.
+
+But we want our map to be interactive. For example, clicking on a 'station' should do something. This is where we start adding complication to our solution.
 
 Leaflet supports adding interactive markers and shapes to a map. As a proof of concept, we extract the bounding boxes of the labels and use these to draw a set of rectangles.
 

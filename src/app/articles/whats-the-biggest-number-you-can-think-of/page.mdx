@@ -162,11 +162,11 @@ Now we can give our definition. The $n^{th}$ Busy Beaver machine is the n-state 
 
 With some hand-waving you might think of this as being asked to find the computer program of a given length which generates the most output before stopping. If you've done any programming yourself, you'll notice that this gives you a lot of latitude in what you can do!
 
-The numbers the function generates are well-defined (in the sense that they **do** have fixed values) and what's more we've actually worked out the values for n less than 5. It might sound odd that we can compute the output of a non-computable function (it certainly does to me). However, what we're stating is that there is no general algorithm. For these small values of n we can enumerate every possible machine and prove whether it halts or not. Hence Busy Beaver numbers are intimately tied up with the [Halting Problem](https://en.wikipedia.org/wiki/Halting_problem).
+The numbers the function generates are well-defined (in the sense that they **do** have fixed values) and what's more we've actually worked out the values for n up to 5. It might sound odd that we can compute the output of a non-computable function (it certainly does to me). However, what we're stating is that there is no general algorithm. For these small values of n we can enumerate every possible machine and prove whether it halts or not. Hence Busy Beaver numbers are intimately tied up with the [Halting Problem](https://en.wikipedia.org/wiki/Halting_problem).
 
-These are: 6, 21, 107. Underwhelming right?
+These are: 1, 4, 6, 13 and 4,098. Underwhelming right? The value for n = 5 was only proven in 2024, by the collaborative [bbchallenge](https://bbchallenge.org/) project.
 
-We have some bounds on the next two terms. For n = 5 we know the number is >= 47,176,870, and for n = 6 we have >= $7.4 × {10}^{36534}$.
+For n = 6 we only have a lower bound, and it is already enormous: more than $10 \uparrow\uparrow 15$, a power tower of fifteen 10s.
 
 These things take off like a rocket. Remember, they will outpace any algorithm you can write down. So, I will make my answer to "What's the biggest number I can think of?" to be the ${20}^{th}$ Busy Beaver number. The only downside is that we'll never know what it is!
 

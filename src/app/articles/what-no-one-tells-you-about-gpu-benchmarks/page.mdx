@@ -17,7 +17,7 @@ export default ({ children }) => (
   <ArticleLayout article={article}>{children}</ArticleLayout>
 )
 
-In several past roles I have spent time thinking about difficult numerical computing problems. Before joining [Red Gate](http://www.red-gate.com/) I was lucky enough to get to work on the problem of taking numerically intense C# code and generating CPU code at run-time.
+In several past roles I have spent time thinking about difficult numerical computing problems. Before joining [Red Gate](http://www.red-gate.com/) I was lucky enough to get to work on the problem of taking numerically intense C# code and generating GPU code at run-time.
 
 Part and parcel of caring about performance is benchmarking. Benchmarking is an art. And like art it requires interpretation.
 
@@ -40,7 +40,7 @@ for (int j = 0; j < dim; j++)
 }
 ```
 
-All timings which follow are for a square matrix of dimension 8092x8092. Which makes for a 256MB two-dimensional array.
+All timings which follow are for a square matrix of dimension 8192x8192. Which makes for a 256MB two-dimensional array.
 
 Running a single iteration on my desktop machine turns in a time of 1,100ms. This is our first data point.
 
@@ -63,7 +63,7 @@ __global__ void multiplyKernel(float *c, const float *a, const float *b, const i
 }
 ```
 
-The language is CUDA which for our purposes you can think of as C with extensions. You will notice there is only one loop present. This is because this kernel is actually run 8092 times in parallel on the GPU so we do not need to have an explicit outer loop.
+The language is CUDA which for our purposes you can think of as C with extensions. You will notice there is only one loop present. This is because this kernel is actually run 8192 times in parallel on the GPU so we do not need to have an explicit outer loop.
 
 The calculation now takes approximately 5ms. That's a good 200x speed up right there!
 
