@@ -203,6 +203,7 @@ interface Role {
   company: string
   title: string
   logo: ImageProps['src']
+  logoOnWhite?: boolean
   start: string | { label: string; dateTime: string }
   end: string | { label: string; dateTime: string }
 }
@@ -218,32 +219,37 @@ function Role({ role }: { role: Role }) {
 
   return (
     <li className="flex gap-4">
-      <div className="relative mt-1 flex h-10 w-10 flex-none items-center justify-center rounded-full shadow-md ring-1 shadow-zinc-800/5 ring-zinc-900/5 dark:border dark:border-zinc-700/50 dark:bg-zinc-800 dark:ring-0">
+      <div
+        className={clsx(
+          'relative mt-1 flex h-10 w-10 flex-none items-center justify-center rounded-full shadow-md ring-1 shadow-zinc-800/5 ring-zinc-900/5 dark:border dark:border-zinc-700/50 dark:ring-0',
+          role.logoOnWhite ? 'bg-white' : 'dark:bg-zinc-800',
+        )}
+      >
         <Image
           src={role.logo}
           alt=""
           width={28}
           height={28}
-          className="h-7 w-7"
+          className="h-7 w-7 object-contain"
         />
       </div>
-      <dl className="flex flex-auto flex-wrap gap-x-2">
+      <dl className="flex min-w-0 flex-auto flex-wrap items-baseline gap-x-2">
         <dt className="sr-only">Company</dt>
-        <dd className="w-full flex-none text-sm font-medium text-zinc-900 dark:text-zinc-100">
+        <dd className="min-w-0 flex-1 text-sm font-medium text-zinc-900 dark:text-zinc-100">
           {role.company}
-        </dd>
-        <dt className="sr-only">Role</dt>
-        <dd className="text-xs text-zinc-500 dark:text-zinc-400">
-          {role.title}
         </dd>
         <dt className="sr-only">Date</dt>
         <dd
-          className="ml-auto text-xs text-zinc-500 dark:text-zinc-400"
+          className="ml-auto flex-none text-xs text-zinc-500 dark:text-zinc-400"
           aria-label={`${startLabel} until ${endLabel}`}
         >
           <time dateTime={startDate}>{startLabel}</time>{' '}
           <span aria-hidden="true">—</span>{' '}
           <time dateTime={endDate}>{endLabel}</time>
+        </dd>
+        <dt className="sr-only">Role</dt>
+        <dd className="w-full text-xs text-zinc-500 dark:text-zinc-400">
+          {role.title}
         </dd>
       </dl>
     </li>
@@ -287,6 +293,7 @@ function Resume() {
       company: 'SunGard',
       title: 'Software Developer',
       logo: logoSungard,
+      logoOnWhite: true,
       start: '2012',
       end: '2014',
     },
