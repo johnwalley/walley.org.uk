@@ -219,7 +219,7 @@ function Role({ role }: { role: Role }) {
   let endDate = typeof role.end === 'string' ? role.end : role.end.dateTime
 
   return (
-    <li className="flex gap-4">
+    <li className="group flex gap-4">
       <div
         className={clsx(
           'relative mt-1 flex h-10 w-10 flex-none items-center justify-center rounded-full shadow-md ring-1 shadow-zinc-800/5 ring-zinc-900/5 dark:border dark:border-zinc-700/50 dark:ring-0',
@@ -232,11 +232,12 @@ function Role({ role }: { role: Role }) {
           alt=""
           width={28}
           height={28}
-          className={
+          className={clsx(
+            'grayscale transition duration-300 group-hover:grayscale-0 dark:brightness-[1.75] dark:group-hover:brightness-100',
             role.logoFullBleed
               ? 'h-full w-full scale-110 object-cover'
-              : 'h-7 w-7 object-contain'
-          }
+              : 'h-7 w-7 object-contain',
+          )}
         />
       </div>
       <dl className="flex min-w-0 flex-auto flex-wrap items-baseline gap-x-2">
