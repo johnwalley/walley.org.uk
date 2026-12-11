@@ -16,6 +16,10 @@ import logoRedgate from '@/images/logos/redgate.svg'
 import logoMulberryHouseSoftware from '@/images/logos/mulberry-house-software.svg'
 import logoCambridgeIntelligence from '@/images/logos/cambridge-intelligence.png'
 import logoRacingBulls from '@/images/logos/racing-bulls.svg'
+import logoSungard from '@/images/logos/sungard.png'
+import logoFidelity from '@/images/logos/fidelity.png'
+import logoMathworks from '@/images/logos/mathworks.png'
+import logoQinetiq from '@/images/logos/qinetiq.jpeg'
 import logoAllotment from '@/images/logos/allotment.svg'
 import logoPennant from '@/images/logos/pennant.svg'
 import logoCambridgeBumps from '@/images/logos/cambridgebumps.svg'
@@ -279,6 +283,34 @@ function Resume() {
       start: '2014',
       end: '2016',
     },
+    {
+      company: 'SunGard',
+      title: 'Software Developer',
+      logo: logoSungard,
+      start: '2012',
+      end: '2014',
+    },
+    {
+      company: 'Fidelity',
+      title: 'High Performance Computing Developer',
+      logo: logoFidelity,
+      start: '2011',
+      end: '2012',
+    },
+    {
+      company: 'MathWorks',
+      title: 'Application Engineer',
+      logo: logoMathworks,
+      start: '2008',
+      end: '2011',
+    },
+    {
+      company: 'QinetiQ',
+      title: 'Research Scientist',
+      logo: logoQinetiq,
+      start: '2004',
+      end: '2008',
+    },
   ]
 
   return (
@@ -292,9 +324,6 @@ function Resume() {
           <Role key={roleIndex} role={role} />
         ))}
       </ol>
-      <p className="mt-6 text-xs text-zinc-500 dark:text-zinc-400">
-        Earlier: SunGard · Fidelity · MathWorks · QinetiQ
-      </p>
       <Button href="/cv" variant="secondary" className="group mt-6 w-full">
         CV
         <ArrowRightIcon className="h-4 w-4 stroke-zinc-400 transition group-active:stroke-zinc-600 dark:group-hover:stroke-zinc-50 dark:group-active:stroke-zinc-50" />
