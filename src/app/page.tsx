@@ -14,6 +14,7 @@ import image4 from '@/images/photos/image-4.jpg'
 import image5 from '@/images/photos/image-5.jpg'
 import logoRedgate from '@/images/logos/redgate.svg'
 import logoMulberryHouseSoftware from '@/images/logos/mulberry-house-software.svg'
+import logoMulberryHouseSoftwareGrey from '@/images/logos/mulberry-house-software-grey.svg'
 import logoCambridgeIntelligence from '@/images/logos/cambridge-intelligence.png'
 import logoRacingBulls from '@/images/logos/racing-bulls.svg'
 import logoSungard from '@/images/logos/sungard.png'
@@ -203,6 +204,7 @@ interface Role {
   company: string
   title: string
   logo: ImageProps['src']
+  logoGrey?: ImageProps['src']
   logoOnWhite?: boolean
   logoFullBleed?: boolean
   start: string | { label: string; dateTime: string }
@@ -227,18 +229,37 @@ function Role({ role }: { role: Role }) {
           role.logoFullBleed && 'overflow-hidden',
         )}
       >
-        <Image
-          src={role.logo}
-          alt=""
-          width={28}
-          height={28}
-          className={clsx(
-            'grayscale transition duration-300 group-hover:grayscale-0 dark:brightness-[1.75] dark:group-hover:brightness-100',
-            role.logoFullBleed
-              ? 'h-full w-full scale-110 object-cover'
-              : 'h-7 w-7 object-contain',
-          )}
-        />
+        {role.logoGrey ? (
+          <>
+            <Image
+              src={role.logoGrey}
+              alt=""
+              width={28}
+              height={28}
+              className="h-7 w-7 object-contain transition duration-300 group-hover:opacity-0 dark:brightness-[1.75]"
+            />
+            <Image
+              src={role.logo}
+              alt=""
+              width={28}
+              height={28}
+              className="absolute h-7 w-7 object-contain opacity-0 transition duration-300 group-hover:opacity-100"
+            />
+          </>
+        ) : (
+          <Image
+            src={role.logo}
+            alt=""
+            width={28}
+            height={28}
+            className={clsx(
+              'grayscale transition duration-300 group-hover:grayscale-0 dark:brightness-[1.75] dark:group-hover:brightness-100',
+              role.logoFullBleed
+                ? 'h-full w-full scale-110 object-cover'
+                : 'h-7 w-7 object-contain',
+            )}
+          />
+        )}
       </div>
       <dl className="flex min-w-0 flex-auto flex-wrap items-baseline gap-x-2">
         <dt className="sr-only">Company</dt>
@@ -286,6 +307,7 @@ function Resume() {
       company: 'Mulberry House Software',
       title: 'Independent Consultant & Principal Engineer',
       logo: logoMulberryHouseSoftware,
+      logoGrey: logoMulberryHouseSoftwareGrey,
       start: '2016',
       end: '2025',
     },
