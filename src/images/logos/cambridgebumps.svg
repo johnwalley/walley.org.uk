@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
-  <!-- Cambridge Bumps mark (from cambridgebumps.com header) on the site's accent colour -->
-  <circle cx="128" cy="128" r="128" fill="#C6613F"/>
+  <!-- Cambridge Bumps mark (from cambridgebumps.com header) on Heritage Cambridge Blue -->
+  <circle cx="128" cy="128" r="128" fill="#85B09A"/>
   <g transform="translate(128 128) scale(0.62) translate(-124 -124)" fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round" stroke-width="20">
     <path d="M208,128L128,208"/>
     <path d="M208,128L166,128"/>
