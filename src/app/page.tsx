@@ -431,9 +431,9 @@ export default async function Home() {
             specialist, and amateur coxswain.
           </h1>
           <p className="prose dark:prose-invert mt-6 text-base">
-            I&apos;m a senior software developer at the Racing Bulls F1 Team,
-            based in Cambridge. I build data visualisations, developer tools
-            and complex frontend systems.
+            I&apos;m a senior software engineer at Racing Bulls F1 Team, where
+            I build data visualisation and analysis tools for aerodynamicists.
+            I live in Cambridge.
           </p>
           <div className="mt-6 flex gap-6">
             <SocialLink
