@@ -1,13 +1,38 @@
 'use client'
 
 import { line, scaleLinear } from 'd3'
-import { useMemo, useState } from 'react'
+import { useMemo, useState, type CSSProperties } from 'react'
 
 import { dashedDrivers, displayName, nonRacingMoves, type LapChartData } from './types'
 
 const ROW = 22
 const MARGIN = { top: 32, right: 56, bottom: 28, left: 64 }
 const WIDTH = 720
+
+// Keep team hues recognisable while giving thin strokes contrast on light pages.
+const lightTeamColours: Readonly<Record<string, string>> = {
+  McLaren: '#B45309',
+  'Red Bull Racing': '#315F9E',
+  Audi: '#C91F50',
+  Alpine: '#0079B2',
+  Cadillac: '#52525B',
+  Mercedes: '#007F75',
+  'Aston Martin': '#14724E',
+  Ferrari: '#C82529',
+  'Racing Bulls': '#4A58AE',
+  Williams: '#1754C5',
+  'Haas F1 Team': '#71717A',
+}
+
+const teamColourClass =
+  'text-[color:var(--lap-team-light)] dark:text-[color:var(--lap-team-dark)]'
+
+function teamColourStyle(team: string, colour: string): CSSProperties {
+  return {
+    '--lap-team-light': lightTeamColours[team] ?? colour,
+    '--lap-team-dark': colour,
+  } as CSSProperties
+}
 
 export interface Annotation {
   /** Driver code the note is attached to. */
@@ -102,7 +127,7 @@ export function LapChart({ data, fadePitMoves = false, pitMarkers = false, highl
   const ticks = x.ticks(Math.min(laps / 5, 12)).filter((t) => t > 0)
   const strokeProps = (s: (typeof series)[number]) => ({
     fill: 'none',
-    stroke: s.colour,
+    stroke: 'currentColor',
     strokeWidth: 2,
     strokeLinejoin: 'round' as const,
     strokeDasharray: s.dashed ? '5 3' : undefined,
@@ -177,13 +202,14 @@ export function LapChart({ data, fadePitMoves = false, pitMarkers = false, highl
             <g
               key={s.num}
               opacity={isDim(s.num) ? 0.12 : 1}
-              className="cursor-pointer"
+              className={`cursor-pointer ${teamColourClass}`}
+              style={teamColourStyle(s.team, s.colour)}
               onPointerEnter={(e) => e.pointerType === 'mouse' && setHovered(s.num)}
               onClick={() => setPinned((p) => (p === s.num ? null : s.num))}
             >
               {fadePitMoves ? (
                 <>
-                  <path d={s.faded} fill="none" stroke={s.colour} strokeWidth={1.5} strokeOpacity={0.55} strokeDasharray="1 3" strokeLinecap="round" />
+                  <path d={s.faded} fill="none" stroke="currentColor" strokeWidth={1.5} strokeOpacity={0.55} strokeDasharray="1 3" strokeLinecap="round" />
                   <path d={s.solid} {...strokeProps(s)} />
                 </>
               ) : (
@@ -200,7 +226,7 @@ export function LapChart({ data, fadePitMoves = false, pitMarkers = false, highl
                       cx={x(lap)}
                       cy={y(p)}
                       r={3}
-                      fill={s.colour}
+                      fill="currentColor"
                       className="stroke-white dark:stroke-zinc-900"
                       strokeWidth={1}
                     />
@@ -209,7 +235,7 @@ export function LapChart({ data, fadePitMoves = false, pitMarkers = false, highl
               {s.retiredAfter != null && s.end && (
                 <path
                   d={`M${x(s.end[0]) - 4},${y(s.end[1]) - 4}l8,8m0,-8l-8,8`}
-                  stroke={s.colour}
+                  stroke="currentColor"
                   strokeWidth={2}
                   strokeLinecap="round"
                 />
@@ -234,8 +260,8 @@ export function LapChart({ data, fadePitMoves = false, pitMarkers = false, highl
               if (!s || p == null || p < 0) return null
               const above = (a.side ?? 'above') === 'above'
               return (
-                <g key={`${a.driver}${a.lap}`} pointerEvents="none">
-                  <circle cx={x(a.lap)} cy={y(p)} r={4} fill={s.colour} className="stroke-white dark:stroke-zinc-900" strokeWidth={2} />
+                <g key={`${a.driver}${a.lap}`} pointerEvents="none" className={teamColourClass} style={teamColourStyle(s.team, s.colour)}>
+                  <circle cx={x(a.lap)} cy={y(p)} r={4} fill="currentColor" className="stroke-white dark:stroke-zinc-900" strokeWidth={2} />
                   <text
                     x={x(a.lap) + (a.align === 'start' ? -6 : a.align === 'end' ? 6 : 0)}
                     y={y(p) + (above ? -12 : 20)}
@@ -258,7 +284,7 @@ export function LapChart({ data, fadePitMoves = false, pitMarkers = false, highl
       <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-zinc-600 dark:text-zinc-400">
         {teams.map(([team, colour]) => (
           <span key={team} className="inline-flex items-center gap-1.5">
-            <span className="h-0.5 w-4 rounded-full" style={{ background: colour }} />
+            <span className={`h-0.5 w-4 rounded-full bg-current ${teamColourClass}`} style={teamColourStyle(team, colour)} />
             {team}
           </span>
         ))}

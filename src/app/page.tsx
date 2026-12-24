@@ -7,6 +7,8 @@ import { Button } from '@/components/Button'
 import { Card } from '@/components/Card'
 import { Container } from '@/components/Container'
 import { YouTubeIcon, GitHubIcon, LinkedInIcon } from '@/components/SocialIcons'
+import monzaLapChartDark from '@/app/articles/bumps-charts-f1/monza-lap-chart.webp'
+import monzaLapChartLight from '@/app/articles/bumps-charts-f1/monza-lap-chart-light.webp'
 import image1 from '@/images/photos/image-1.jpg'
 import image2 from '@/images/photos/image-2.jpg'
 import image3 from '@/images/photos/image-3.jpg'
@@ -68,10 +70,12 @@ const selectedProjects = [
   },
 ]
 
+const featuredArticleSlug = 'bumps-charts-f1'
+
 const selectedArticleSlugs = [
+  featuredArticleSlug,
+  'rowing-puddles',
   'web-workers',
-  'typescript-monorepos',
-  'programming-advice',
 ]
 
 function BriefcaseIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
@@ -370,6 +374,49 @@ function Resume() {
   )
 }
 
+function FeaturedArticle({ article }: { article: ArticleWithSlug }) {
+  return (
+    <Container className="mt-16 sm:mt-20">
+      <Link
+        href={`/articles/${article.slug}`}
+        aria-labelledby="featured-article-title"
+        className="group grid items-center gap-6 rounded-2xl border border-zinc-200 bg-zinc-50 p-5 transition-colors hover:border-teal-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-500 sm:p-7 lg:grid-cols-[2fr_3fr] lg:gap-10 dark:border-zinc-700/50 dark:bg-zinc-800/40 dark:hover:border-teal-400"
+      >
+        <div>
+          <h2
+            id="featured-article-title"
+            className="text-2xl font-bold tracking-tight text-zinc-800 dark:text-zinc-100"
+          >
+            {article.title}
+          </h2>
+          <p className="mt-3 text-sm/6 text-zinc-600 dark:text-zinc-400">
+            Follow Kimi Antonelli from 19th on the grid to the lead at Monza,
+            and see how pit stops affect the race order.
+          </p>
+          <span className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-teal-700 group-hover:underline dark:text-teal-400">
+            Explore the interactive charts <span aria-hidden="true">&rarr;</span>
+          </span>
+        </div>
+        {[
+          { image: monzaLapChartLight, visibility: 'dark:hidden' },
+          { image: monzaLapChartDark, visibility: 'hidden dark:block' },
+        ].map(({ image, visibility }) => (
+          <Image
+            key={image.src}
+            src={image}
+            alt="Monza lap chart highlighting Kimi Antonelli’s climb from 19th on the grid to first by lap 18."
+            sizes="(min-width: 1280px) 600px, (min-width: 1024px) 55vw, 90vw"
+            className={clsx(
+              'h-auto w-full rounded-lg ring-1 ring-zinc-900/10 dark:ring-white/10',
+              visibility,
+            )}
+          />
+        ))}
+      </Link>
+    </Container>
+  )
+}
+
 function Photos() {
   let rotations = ['rotate-2', '-rotate-2', 'rotate-2', 'rotate-2', '-rotate-2']
 
@@ -454,7 +501,7 @@ export default async function Home() {
           </div>
         </div>
       </Container>
-      <Photos />
+      <FeaturedArticle article={articles[0]} />
       <SelectedWork />
       <Container className="mt-24 md:mt-28">
         <div className="mx-auto grid max-w-xl grid-cols-1 gap-y-20 lg:max-w-none lg:grid-cols-2">
@@ -477,6 +524,7 @@ export default async function Home() {
           </div>
         </div>
       </Container>
+      <Photos />
     </>
   )
 }
