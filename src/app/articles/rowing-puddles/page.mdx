@@ -1,0 +1,27 @@
+import { ArticleLayout } from '@/components/ArticleLayout'
+import { RowingPuddles } from '@/components/rowing-puddles/RowingPuddles'
+import { createArticleMetadata } from '@/lib/metadata'
+
+export const article = {
+  author: 'John Walley',
+  date: '2026-12-24',
+  title: 'Rowing puddles',
+  description:
+    'A first experiment in visualising the swirling wakes left behind by a rowing blade.',
+}
+
+export const metadata = createArticleMetadata(article, 'rowing-puddles')
+
+export default ({ children }) => (
+  <ArticleLayout article={article}>{children}</ArticleLayout>
+)
+
+I recently joined the aerodynamics group as part of an F1 team, so fluid dynamics is very much on my mind. I've also always admired [Bartosz Ciechanowski's work](https://ciechanow.ski/airfoil/) and would love to do something similar for some aspect of rowing. Something of that quality is a long way off, but I thought I'd start with a small experiment. The swirling wakes left behind by an oar are often referred to as "puddles" and are a good indicator of how well a crew is mooving the boat.
+
+I was curious about what it would take to simulate them in a web browser. With some AI assistance and about an hour of my time, I had this.
+
+<RowingPuddles />
+
+I'm impressed by how straightforward it was to get something running. Now, how physically accurate this is would require a lot more work, but it's a start.
+
+I'd particularly like to understand how the vortices form and how much the blade slips through the water during the stroke. Plenty to explore!
