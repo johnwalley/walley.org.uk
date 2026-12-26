@@ -32,6 +32,12 @@ export function Footer() {
                 <NavLink href="/articles">Articles</NavLink>
                 <NavLink href="/projects">Projects</NavLink>
                 <NavLink href="/infographics">Infographics</NavLink>
+                <a
+                  href="/feed.xml"
+                  className="transition hover:text-teal-500 dark:hover:text-teal-400"
+                >
+                  RSS
+                </a>
               </div>
               <p className="text-sm text-zinc-500 dark:text-zinc-400">
                 &copy; {new Date().getFullYear()} John Walley. All rights
