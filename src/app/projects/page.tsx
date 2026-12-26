@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import Link from 'next/link'
 
 import { Card } from '@/components/Card'
 import { SimpleLayout } from '@/components/SimpleLayout'
@@ -8,6 +9,7 @@ import logoPubMap from '@/images/logos/pubmap.png'
 import logoCambridgeBumps from '@/images/logos/cambridgebumps.svg'
 import logoChangingPlaces from '@/images/logos/changing-places.svg'
 import { createPageMetadata } from '@/lib/metadata'
+import { projectWriteUps } from '@/lib/projectWriteUps'
 
 const featuredProject = {
   name: 'Allotment',
@@ -39,6 +41,7 @@ const projects = [
       "An interactive map of Cambridge pubs styled after the iconic London Underground map. A fun way to explore the city's pub scene.",
     link: { href: 'https://www.pubmap.co.uk/', label: 'pubmap.co.uk' },
     logo: logoPubMap,
+    writeUp: projectWriteUps.pubMap,
   },
   {
     name: 'Cambridge Bumps',
@@ -49,6 +52,7 @@ const projects = [
       label: 'cambridgebumps.com',
     },
     logo: logoCambridgeBumps,
+    writeUp: projectWriteUps.cambridgeBumps,
   },
   {
     name: 'Changing Places International Map',
@@ -117,6 +121,12 @@ export default function Projects() {
                   <span className="ml-2">{link.label}</span>
                 </a>
               ))}
+              <Link
+                href={projectWriteUps.allotment.href}
+                className="text-sm font-medium text-teal-700 hover:underline dark:text-teal-400"
+              >
+                {projectWriteUps.allotment.label}
+              </Link>
             </div>
           </div>
         </div>
@@ -146,6 +156,14 @@ export default function Projects() {
               <LinkIcon className="h-6 w-6 flex-none" />
               <span className="ml-2">{project.link.label}</span>
             </p>
+            {project.writeUp && (
+              <Link
+                href={project.writeUp.href}
+                className="relative z-30 mt-2 text-sm font-medium text-teal-700 hover:underline dark:text-teal-400"
+              >
+                {project.writeUp.label}
+              </Link>
+            )}
           </Card>
         ))}
       </ul>

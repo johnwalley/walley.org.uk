@@ -120,6 +120,7 @@ export function LapChart({ data, fadePitMoves = false, pitMarkers = false, highl
     return ra === rb ? (a.end?.[1] ?? 99) - (b.end?.[1] ?? 99) : rb - ra
   })
   const teams = [...new Map(finishOrder.map((s) => [s.team, s.colour])).entries()]
+  const driverOptions = [...series].sort((a, b) => a.name.localeCompare(b.name, 'en-GB'))
 
   const result = (s: (typeof series)[number]) =>
     s.retiredAfter != null ? `Retired, lap ${s.retiredAfter + 1}` : `P${(s.end?.[1] ?? 0) + 1}`
@@ -138,9 +139,30 @@ export function LapChart({ data, fadePitMoves = false, pitMarkers = false, highl
       {/* Fixed-height header: the hover readout's length varies, so it gets a
           reserved line (two on phones) and is clamped, keeping the chart still. */}
       <div className="mb-2 text-sm">
-        <div className="font-semibold text-zinc-800 dark:text-zinc-100">
-          {data.name} {data.date.slice(0, 4)}
-          <span className="font-normal text-zinc-500 dark:text-zinc-400"> · {data.race}</span>
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+          <div className="font-semibold text-zinc-800 dark:text-zinc-100">
+            {data.name} {data.date.slice(0, 4)}
+            <span className="font-normal text-zinc-500 dark:text-zinc-400"> · {data.race}</span>
+          </div>
+          <label className="flex flex-wrap items-center gap-2 font-medium text-zinc-800 dark:text-zinc-100">
+            Follow a driver
+            <select
+              value={pinned ?? ''}
+              onChange={(event) => {
+                const value = event.currentTarget.value
+                setHovered(null)
+                setPinned(value === '' ? null : Number(value))
+              }}
+              className="max-w-full rounded-md border border-zinc-300 bg-white px-2 py-2 text-sm font-normal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600 dark:border-zinc-600 dark:bg-zinc-800 dark:focus-visible:outline-teal-400"
+            >
+              <option value="">None selected</option>
+              {driverOptions.map((driver) => (
+                <option key={driver.num} value={driver.num}>
+                  {driver.name}
+                </option>
+              ))}
+            </select>
+          </label>
         </div>
         <div className="line-clamp-2 h-10 text-zinc-600 sm:line-clamp-1 sm:h-5 dark:text-zinc-400" aria-live="polite">
           {activeSeries ? (
@@ -150,7 +172,7 @@ export function LapChart({ data, fadePitMoves = false, pitMarkers = false, highl
               {activeSeries.stops} stop{activeSeries.stops === 1 ? '' : 's'}
             </>
           ) : (
-            'Hover or tap a line to follow a driver'
+            'Choose a driver above, or hover or tap a line'
           )}
         </div>
       </div>
