@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url'
 import nextMDX from '@next/mdx'
 
 /** @type {import('next').NextConfig} */
@@ -75,7 +76,13 @@ const withMDX = nextMDX({
   extension: /\.mdx?$/,
   options: {
     remarkPlugins: ['remark-gfm', 'remark-math'],
-    rehypePlugins: ['rehype-katex', '@mapbox/rehype-prism'],
+    rehypePlugins: [
+      fileURLToPath(
+        new URL('./scripts/rehype-article-toc.mjs', import.meta.url),
+      ),
+      'rehype-katex',
+      '@mapbox/rehype-prism',
+    ],
   },
 })
 

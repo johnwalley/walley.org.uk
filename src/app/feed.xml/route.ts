@@ -73,7 +73,9 @@ export async function GET(req: Request) {
         if (!response.ok) return null
 
         let $ = cheerio.load(await response.text())
-        let content = $('article').find('[data-mdx-content]').first().html()
+        let body = $('article').find('[data-mdx-content]').first()
+        body.find('[data-article-toc]').remove()
+        let content = body.html()
 
         return content ? absolutiseUrls(content) : null
       } catch {
