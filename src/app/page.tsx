@@ -30,6 +30,7 @@ import { getAllArticles } from '@/lib/articles'
 import { type ArticleWithSlug } from '@/lib/articles'
 
 import { personJsonLd } from '@/lib/person'
+import { projectWriteUps } from '@/lib/projectWriteUps'
 
 export const metadata: Metadata = {
   alternates: {
@@ -50,6 +51,7 @@ const selectedProjects = [
       label: 'Allotment',
     },
     logo: logoAllotment,
+    writeUp: projectWriteUps.allotment,
   },
   {
     name: 'Cambridge Bumps',
@@ -60,6 +62,7 @@ const selectedProjects = [
       label: 'cambridgebumps.com',
     },
     logo: logoCambridgeBumps,
+    writeUp: projectWriteUps.cambridgeBumps,
   },
   {
     name: 'Pennant',
@@ -172,6 +175,14 @@ function Project({ project }: { project: (typeof selectedProjects)[number] }) {
         <LinkIcon className="h-6 w-6 flex-none" />
         <span className="ml-2">{project.link.label}</span>
       </p>
+      {project.writeUp && (
+        <Link
+          href={project.writeUp.href}
+          className="relative z-30 mt-2 text-sm font-medium text-teal-700 hover:underline dark:text-teal-400"
+        >
+          {project.writeUp.label}
+        </Link>
+      )}
     </Card>
   )
 }

@@ -118,10 +118,14 @@ export default function About() {
             <p>
               The thread running through all of it is making complicated
               information legible. That is my job, and it is also what I do for
-              fun: interactive charts covering two centuries of Cambridge bumps
-              racing, a map of the city&apos;s pubs drawn in the style of the
-              London Underground, and posters about everything from marathon
-              courses to the UK&apos;s strangely named pedestrian crossings.
+              fun: interactive charts covering two centuries of{' '}
+              <a href="https://www.cambridgebumps.com/">
+                Cambridge bumps racing
+              </a>
+              , a <a href="https://www.pubmap.co.uk/">map of the city&apos;s pubs</a>{' '}
+              drawn in the style of the London Underground, and posters about
+              everything from marathon courses to the UK&apos;s strangely named
+              pedestrian crossings.
             </p>
             <p>
               When I&apos;m not at a keyboard I&apos;m usually somewhere near
