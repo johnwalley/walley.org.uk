@@ -49,6 +49,12 @@ export default async function ArticlesIndex() {
       title="Writing on software design, data visualization, and the software industry."
       intro="All of my long-form thoughts on programming, data visualization, and more, collected in chronological order."
     >
+      <a
+        href="/feed.xml"
+        className="mb-8 inline-block text-sm font-medium text-teal-700 hover:underline dark:text-teal-400"
+      >
+        Subscribe via RSS
+      </a>
       <div className="md:border-l md:border-zinc-100 md:pl-6 md:dark:border-zinc-700/40">
         <div className="flex max-w-3xl flex-col space-y-16">
           {articles.map((article) => (

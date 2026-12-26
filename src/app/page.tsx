@@ -73,7 +73,7 @@ const selectedProjects = [
 const featuredArticleSlug = 'bumps-charts-f1'
 
 const selectedArticleSlugs = [
-  featuredArticleSlug,
+  'typescript-monorepos',
   'rowing-puddles',
   'web-workers',
 ]
@@ -450,7 +450,10 @@ export default async function Home() {
   let allArticles = await getAllArticles()
   // These are curated rather than chronological, so a renamed article should
   // fail the build instead of quietly disappearing from the homepage.
-  let articles = selectedArticleSlugs.map((slug) => {
+  let [featuredArticle, ...articles] = [
+    featuredArticleSlug,
+    ...selectedArticleSlugs,
+  ].map((slug) => {
     let article = allArticles.find((article) => article.slug === slug)
     if (!article) {
       throw new Error(
@@ -501,7 +504,7 @@ export default async function Home() {
           </div>
         </div>
       </Container>
-      <FeaturedArticle article={articles[0]} />
+      <FeaturedArticle article={featuredArticle} />
       <SelectedWork />
       <Container className="mt-24 md:mt-28">
         <div className="mx-auto grid max-w-xl grid-cols-1 gap-y-20 lg:max-w-none lg:grid-cols-2">
