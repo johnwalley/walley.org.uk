@@ -1,0 +1,86 @@
+name: Merge after CI
+
+on:
+  pull_request_target:
+    branches: [main]
+    types: [labeled]
+
+permissions: {}
+
+jobs:
+  merge:
+    name: Merge approved PR
+    if: >-
+      github.event.label.name == 'merge-after-ci' &&
+      github.event.sender.login == github.repository_owner &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    concurrency:
+      group: merge-after-ci-${{ github.event.pull_request.number }}
+      cancel-in-progress: true
+    permissions:
+      contents: write
+      pull-requests: read
+      checks: read
+      statuses: read
+    steps:
+      # Use the default-branch workflow and GitHub APIs only. Never check out PR code here.
+      - name: Wait for checks and merge the approved commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          APPROVED_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          pr_endpoint="repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER"
+
+          approval_is_current() {
+            gh api "$pr_endpoint" | jq -e --arg sha "$APPROVED_SHA" --arg repo "$GITHUB_REPOSITORY" '
+              .state == "open" and (.draft | not) and
+              .base.ref == "main" and .head.repo.full_name == $repo and .head.sha == $sha and
+              any(.labels[]; .name == "merge-after-ci")
+            ' >/dev/null &&
+              gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/timeline" |
+                jq -e --arg owner "$GITHUB_REPOSITORY_OWNER" '
+                  flatten | map(select(
+                    (.event == "labeled" or .event == "unlabeled") and .label.name == "merge-after-ci"
+                  )) | last | .event == "labeled" and .actor.login == $owner
+                ' >/dev/null
+          }
+
+          for ((attempt = 1; attempt <= 60; attempt++)); do
+            if ! approval_is_current; then
+              echo "Approval no longer applies to the open PR. Reapply the label to approve a new head."
+              exit 1
+            fi
+
+            check_exit=0
+            checks=$(gh pr checks "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --json name,bucket) || check_exit=$?
+            if [[ "$check_exit" != 0 && "$check_exit" != 1 && "$check_exit" != 8 ]]; then
+              exit "$check_exit"
+            fi
+
+            if [[ -n "$checks" ]] && jq -e 'any(.[]; .bucket == "fail" or .bucket == "cancel")' <<<"$checks" >/dev/null; then
+              echo "A check failed or was cancelled. Review the checks and reapply the label to retry."
+              exit 1
+            fi
+
+            if [[ -n "$checks" ]] && jq -e '
+              all(.[]; .bucket == "pass" or .bucket == "skipping") and
+              any(.[]; .name == "Lint" and .bucket == "pass") and
+              any(.[]; .name == "Build" and .bucket == "pass") and
+              any(.[]; .name == "Vercel" and .bucket == "pass")
+            ' <<<"$checks" >/dev/null; then
+              approval_is_current
+              gh api --method PUT "$pr_endpoint/merge" -f sha="$APPROVED_SHA" | jq -e '.merged'
+              exit 0
+            fi
+
+            echo "Waiting for Lint, Build, Vercel, and any other reported checks ($attempt/60)."
+            sleep 30
+          done
+
+          echo "Checks did not pass within 30 minutes. Remove and reapply the label to retry."
+          exit 1
